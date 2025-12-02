@@ -9,6 +9,7 @@ import common
 
 from boy import Boy
 from court import Court
+from ball import Ball
 
 
 def handle_events():
@@ -29,6 +30,12 @@ def init():
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
+
+    common.balls = [Ball(random.randint(50, 1600 - 50), random.randint(50, 1200 - 50)) for _ in range(100)]
+    game_world.add_objects(common.balls, 2)
+
+    for ball in common.balls:
+        game_world.add_collision_pair('boy:ball', common.boy, ball)
 
 
 def finish():
